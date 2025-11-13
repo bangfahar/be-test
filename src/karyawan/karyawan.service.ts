@@ -93,6 +93,44 @@ export class KaryawanService {
         }
     }
 
+    async findOne(id: string) {
+        const response: {
+            status: number;
+            message: string;
+            data: object | null;
+        } = {
+            status: HttpStatus.OK,
+            message: '',
+            data: null,
+        };
+
+        try {
+            const res = await this.prisma.karyawan.findUnique({
+                where: { id, is_deleted: 0 },
+            });
+
+            if (!res) {
+                response.status = HttpStatus.NOT_FOUND;
+                response.message = 'No data found.';
+                response.data = res;
+            } else {
+                response.message = 'Employee Data.';
+                response.data = res;
+            }
+
+            return response;
+        } catch (error) {
+            response.status = HttpStatus.INTERNAL_SERVER_ERROR;
+            if (error instanceof Error) {
+                response.message = error.message ?? 'Internal Server Error.';
+            } else {
+                response.message = 'Internal Server Error.';
+            }
+
+            return response;
+        }
+    }
+
     async getById(body: any) {
         const { id } = body
         return await this.prisma.karyawan.findUnique({ where: { id } })

@@ -25,6 +25,12 @@ export class KaryawanController {
     }
 
     @UseGuards(JwtAuthGuard)
+    @Get('/findEmployee/:id')
+    async findOne(@Param('id') id: string) {
+        return this.karyawanService.findOne(id);
+    }
+
+    @UseGuards(JwtAuthGuard)
     @Post('getById')
     async getById(@Body(JoiPipe) body: GetKaryawanId) {
         return this.karyawanService.getById(body)
